@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --primary-canvas: #F0F4F8;
+  --dark-overlay: #0F172A;
+  --outage-red: #EF4444;
+  --active-green: #10B981;
+  --accent-blue: #0284C7;
+  --accent-amber: #F59E0B;
+}
+
+body {
+  background-color: var(--primary-canvas);
+  color: #1e293b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Pulsing Markers for Leaflet */
+.pulse-marker-red {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+.pulse-marker-red .dot {
+  width: 14px;
+  height: 14px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  box-shadow: 0 0 10px #EF4444;
+  border: 2px solid #ffffff;
+}
+.pulse-marker-red .ring {
+  border: 3px solid #EF4444;
+  -webkit-border-radius: 30px;
+  height: 26px;
+  width: 26px;
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  animation: pulsate 1.6s ease-out infinite;
+  opacity: 0;
+}
+
+.pulse-marker-green {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.pulse-marker-green .dot {
+  width: 12px;
+  height: 12px;
+  background-color: #10B981;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  box-shadow: 0 0 8px #10B981;
+  border: 2px solid #ffffff;
+}
+
+.pulse-marker-amber {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.pulse-marker-amber .dot {
+  width: 13px;
+  height: 13px;
+  background-color: #F59E0B;
+  border-radius: 50%;
+  position: absolute;
+  top: 3.5px;
+  left: 3.5px;
+  box-shadow: 0 0 8px #F59E0B;
+  border: 2px solid #ffffff;
+}
+
+@keyframes pulsate {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Hide default leaflet attribution overflow in tight layouts */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
